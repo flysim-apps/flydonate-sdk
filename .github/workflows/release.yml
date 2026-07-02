@@ -1,5 +1,8 @@
 name: Release
 
+# Self-contained publish (this is a PUBLIC repo, so it can't call the private
+# flysim-apps/deploy reusable workflow). Publishes to GitHub Packages with the
+# built-in GITHUB_TOKEN — no GH_PAT needed.
 on:
   push:
     tags:
@@ -7,9 +10,40 @@ on:
 
 jobs:
   publish:
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
-    uses: flysim-apps/deploy/.github/workflows/publish-npm.yml@main
-    secrets:
-      NODE_AUTH_TOKEN: ${{ secrets.GH_PAT }}
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      # Enable Corepack BEFORE setup-node so its cache step sees the repo-pinned
+      # Yarn 4 (packageManager), not the runner's global Yarn 1.x.
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: yarn
+
+      - name: Enable Corepack (Node 24)
+        run: corepack enable
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Build
+        run: yarn build
+
+      - name: Set version from tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          npm pkg set version="$VERSION"
+
+      - name: Publish to GitHub Packages
+        run: yarn npm publish --access public
