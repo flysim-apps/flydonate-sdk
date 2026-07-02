@@ -1,0 +1,77 @@
+{
+  "name": "@flysim-apps/flydonate-sdk",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Seamless FlyDonate overlay integration — poll the feed, receive config, goals and live donation alerts. Framework-agnostic core + React hook + Redux Toolkit slice.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/flysim-apps/flydonate-sdk"
+  },
+  "license": "MIT",
+  "author": "FlyAround Simulations LLC <support@flysim.io>",
+  "main": "dist/index.es.js",
+  "module": "dist/index.es.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.es.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.es.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.es.js"
+    },
+    "./features": {
+      "types": "./dist/features.d.ts",
+      "import": "./dist/features.es.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/**/*"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "peerDependencies": {
+    "@reduxjs/toolkit": "^2.0.0",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "@reduxjs/toolkit": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@reduxjs/toolkit": "^2.11.2",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.2",
+    "react": "19.2.1",
+    "react-dom": "19.2.1",
+    "typescript": "~5.7.2",
+    "vite": "7.2.2",
+    "vite-plugin-commonjs": "0.10.4",
+    "vite-plugin-dts": "4.5.3"
+  },
+  "packageManager": "yarn@4.16.0"
+}

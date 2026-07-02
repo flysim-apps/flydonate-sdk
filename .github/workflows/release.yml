@@ -1,0 +1,15 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  publish:
+    permissions:
+      contents: read
+      packages: write
+    uses: flysim-apps/deploy/.github/workflows/publish-npm.yml@main
+    secrets:
+      NODE_AUTH_TOKEN: ${{ secrets.GH_PAT }}
